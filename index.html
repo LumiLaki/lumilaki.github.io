@@ -1140,7 +1140,7 @@ document.querySelectorAll('.fmt button,.olang button').forEach(b=>b.addEventList
 (function(){ const st=[...document.querySelectorAll('.stat')]; const io=new IntersectionObserver(es=>es.forEach(e=>{ if(!e.isIntersecting) return; io.unobserve(e.target); const k=st.indexOf(e.target); setTimeout(()=>sfx('tap',.1,1+k*.12),k*90); }),{threshold:.5}); st.forEach(x=>io.observe(x)); })();
 
 // correo: se arma aquí para que no aparezca escrito en el HTML
-(function(){ const u=['robdua','000884'].join(''), d=['gmail','com'].join('.'), m=u+'@'+d;
+(function(){ const u=['lumilaki','01'].join(''), d=['gmail','com'].join('.'), m=u+'@'+d;
   const t=document.getElementById('mailtxt'); if(t) t.textContent=m;
   document.querySelectorAll('.mailme').forEach(a=>a.setAttribute('href','mailto:'+m+'?subject=Project%20with%20Lumi%20Laki')); })();
 </script>
