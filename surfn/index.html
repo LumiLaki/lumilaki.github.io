@@ -234,6 +234,7 @@ h1.in em,h2.in em{background-size:100% .055em}
 .js .insight.in,.js .notes.in{opacity:1;transform:none;transition:opacity .9s,transform 1.2s cubic-bezier(.2,.8,.1,1)}
 @media (max-width:1000px){.duo,.duo-pano,.duo-night,.duo-chat{grid-template-columns:1fr;gap:44px}.duo-night .phone{width:min(320px,80vw)}.notes li{opacity:1}.notes li.on{transform:none}.facts.wide{grid-template-columns:1fr;margin-top:48px}.duo-chat .cleft,.duo-night .cleft{max-width:520px}}
 @media (prefers-reduced-motion:reduce){.js .insight,.js .notes{opacity:1;transform:none}}
+.snd{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:3;background:var(--ivory);color:var(--mid);border:0;border-radius:99px;padding:9px 18px;font:700 13px Inter,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 8px 24px rgba(7,26,51,.35)}
 </style>
 </head>
 <body>
@@ -516,9 +517,18 @@ document.querySelectorAll('.card button[data-c]').forEach(b=>b.addEventListener(
   $('.strip').forEach(sp=>{ let go=false,fired=false; sp.addEventListener('pointerdown',()=>{ go=false; },{passive:true}); sp.addEventListener('wheel',()=>{ go=false; },{passive:true});
     when(sp,vis=>{ if(!vis||fired||RM) return; fired=true; go=true; const max=sp.scrollWidth-sp.clientWidth, t0=performance.now()+1600, d=9000;
       const step=now=>{ if(!go) return; const p=Math.max(0,Math.min(1,(now-t0)/d)); sp.scrollLeft=max*(p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2); if(p<1) requestAnimationFrame(step); }; requestAnimationFrame(step); },{once:false,mode:'view'}); });
-  // videos: arrancan mudos al verse y se pausan al salir; si el usuario activa el sonido se respeta
-  $('video').forEach(v=>{ v.addEventListener('volumechange',()=>{ if(!v.muted){ v.dataset.snd='1'; v.loop=false; } });
-    when(v,vis=>{ if(RM||vis===v._v) return; v._v=vis; if(vis){ if(!v.dataset.snd){ v.muted=true; v.loop=true; } const p=v.play(); if(p&&p.catch) p.catch(()=>{}); } else { v.pause(); } },{once:false,mode:'view'}); });
+  // videos: arrancan con sonido al entrar en escena; si el navegador lo bloquea arrancan mudos y se activa el sonido con el primer toque
+  const vids=$('video');
+  const hint=(v,show)=>{ const ph=v.closest('.phone'); if(!ph) return; let h=ph.querySelector('.snd');
+    if(show&&!h){ h=document.createElement('button'); h.type='button'; h.className='snd'; h.textContent='Tap for sound'; h.addEventListener('click',()=>{ v.muted=false; v.play().catch(()=>{}); hint(v,false); }); ph.appendChild(h); }
+    if(!show&&h) h.remove(); };
+  const unmuteVisible=()=>vids.forEach(v=>{ if(v._v&&!v.paused&&v.muted){ v.muted=false; hint(v,false); } });
+  ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,unmuteVisible,{once:true,passive:true}));
+  vids.forEach(v=>{ v.loop=false;
+    when(v,vis=>{ if(RM||vis===v._v) return; v._v=vis;
+      if(vis){ if(v.ended) v.currentTime=0; v.muted=false; const p=v.play();
+        if(p&&p.catch) p.catch(()=>{ v.muted=true; v.play().catch(()=>{}); hint(v,true); }); }
+      else { v.pause(); hint(v,false); } },{once:false,mode:'view'}); });
   // notas del carrusel: la tarjeta activa se enciende; un clic lleva el carrusel a esa tarjeta
   (function(){ const nt=$('.notes li'), vw1=document.getElementById('vw'); if(!vw1||!nt.length) return;
     const setN=i=>nt.forEach((li,k)=>li.classList.toggle('on',k===i));
