@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <title>A link in bio that answers back · spec concept for Surfn · Lumi Laki</title>
-<meta name="description" content="Spec concept for Surfn by Lumi Laki: a reel, a swipeable carousel, three use case cards and the post copy, made from one idea.">
+<meta name="description" content="Spec concept for Surfn by Lumi Laki: a reel, two swipeable carousels, three use case cards and the post copy.">
 <style>
 @font-face{font-family:Inter;src:url(../fonts/inter-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Instrument Serif";src:url(../fonts/instrument-serif-normal.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -13,7 +13,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{background:var(--ground);color:var(--ink);font-family:Inter,-apple-system,"Helvetica Neue",Arial,sans-serif;line-height:1.55;overflow-x:hidden;-webkit-text-size-adjust:100%}
-body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(ellipse 70% 50% at 50% 12%,#1a4278 0%,var(--ground) 60%,var(--deep) 100%)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:var(--ground)}
 a{color:inherit}
 .wrap{width:min(1080px,100% - 48px);margin:0 auto}
 header.top{display:flex;justify-content:space-between;align-items:center;padding:26px 0}
@@ -45,6 +45,7 @@ section.blk>.wrap>p.lead{max-width:640px;color:var(--mute);font-size:18px}
 .vw{margin-top:36px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;border-radius:0;max-width:440px;box-shadow:0 30px 80px rgba(0,0,0,.45)}
 .vw::-webkit-scrollbar{display:none}
 .vw img{flex:0 0 100%;width:100%;aspect-ratio:4/5;display:block;scroll-snap-align:start;scroll-snap-stop:always;user-select:none;-webkit-user-drag:none}
+.vw.sq1 img{aspect-ratio:1/1}
 .dots{display:flex;gap:10px;margin-top:16px;max-width:440px;justify-content:center}
 .dots i{width:9px;height:9px;border-radius:50%;background:rgba(232,220,201,.3);transition:background .2s,transform .2s}
 .dots i.on{background:var(--acc);transform:scale(1.25)}
@@ -84,7 +85,7 @@ footer{padding:0 0 50px;font-size:13px;line-height:1.7;opacity:.62}
 <section class="hero" id="top">
   <span class="tag">Spec concept for Surfn</span>
   <h1>A link in bio that <em>answers back.</em></h1>
-  <p>One idea, four pieces: a 21 second reel, a carousel that swipes like one image, three use case cards and the post copy. Everything here is spec work I made myself with code and AI tools.</p>
+  <p>A 21 second reel, a carousel that swipes like one image, a second carousel about one night, three use case cards and the post copy. Everything here is spec work I made myself with code and AI tools.</p>
   <div class="nav"><a class="btn hot" href="#reel">See the reel</a><a class="btn" href="#carousel">Swipe the carousel</a><a class="btn" href="#cases">Use cases</a></div>
   <p class="disc">Not affiliated with Surfn. No paying clients yet. The portrait is AI-generated.</p>
 </section>
@@ -121,8 +122,35 @@ footer{padding:0 0 50px;font-size:13px;line-height:1.7;opacity:.62}
   <div class="strip"><img src="img/panorama.jpg" alt="The four cards side by side as one continuous panorama" loading="lazy"></div>
 </div></section>
 
+<section class="blk" id="night"><div class="wrap">
+  <span class="tag">03 · One night, twice</span>
+  <h2>The 2 a.m. <em>lead.</em></h2>
+  <p class="lead">The same night told twice, without an agent and with one. Same visitor, same tap, a different morning. Swipe to see how it ends.</p>
+  <div class="vw sq1" id="vw2" aria-label="Carousel, swipe sideways">
+    <img src="img/night-1.jpg" alt="Card 1: Your best lead taps your link at 2 a.m." loading="lazy" draggable="false">
+    <img src="img/night-2.jpg" alt="Card 2: 2:00 am, without an agent. Someone taps Book a call and lands on a form." loading="lazy" draggable="false">
+    <img src="img/night-3.jpg" alt="Card 3: 2:03 am, without an agent. A form, no answer, the visitor is gone." loading="lazy" draggable="false">
+    <img src="img/night-4.jpg" alt="Card 4: 8:00 am, without an agent. You wake up, nothing new, zero new leads." loading="lazy" draggable="false">
+    <img src="img/night-5.jpg" alt="Card 5: 2:00 am, with an agent. Same night, this time it answers: Any spot on Tuesday? Yes, 10 am or 4 pm?" loading="lazy" draggable="false">
+    <img src="img/night-6.jpg" alt="Card 6: 8:00 am, with an agent. You wake up to a booked call, Tuesday 10 am, lead qualified." loading="lazy" draggable="false">
+    <img src="img/night-7.jpg" alt="Card 7: An AI agent for your link in bio. No code. Live in minutes." loading="lazy" draggable="false">
+  </div>
+  <div class="dots" id="dots2"><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="hint">Swipe sideways, as in Instagram.</p>
+  <p class="strip-h">The same story as a video</p>
+  <div class="reel">
+    <div class="phone"><video src="night.mp4" poster="night.jpg" controls playsinline preload="metadata"></video></div>
+    <ul class="facts">
+      <li><b>Format</b><span>9:16 · 26 seconds · no voiceover, the clock tells the story</span></li>
+      <li><b>Hook</b><span>"Your best lead taps your link at 2 a.m."</span></li>
+      <li><b>Motion</b><span>Only the digits that change roll, 2:00 to 2:03 to 8:00. Lines dissolve letter by letter, and the opening square turns into the chat panel.</span></li>
+      <li><b>Sound</b><span>Real instrument and object recordings from the University of Iowa, tuned to 432 Hz at 126 BPM. Cold and sparse without the agent, with a pulse once it answers. Press play for sound.</span></li>
+    </ul>
+  </div>
+</div></section>
+
 <section class="blk" id="cases"><div class="wrap">
-  <span class="tag">03 · Use cases</span>
+  <span class="tag">04 · Use cases</span>
   <h2>Three people, <em>one answer.</em></h2>
   <p class="lead">The same agent in three places: a coach's link in bio, a listing's QR code and a tutor's newsletter. Each card shows the role, where it lives and the outcome.</p>
   <div class="cases">
@@ -133,7 +161,7 @@ footer{padding:0 0 50px;font-size:13px;line-height:1.7;opacity:.62}
 </div></section>
 
 <section class="blk" id="copy"><div class="wrap">
-  <span class="tag">04 · Copy</span>
+  <span class="tag">05 · Copy</span>
   <h2>Words that <em>fit each feed.</em></h2>
   <p class="lead">The same idea written for LinkedIn, Instagram and X, plus three hooks to test in the first seconds. It only uses what Surfn says about its product.</p>
   <div class="copy">
@@ -157,7 +185,7 @@ Spec concept for @surfn_ai, not affiliated.</pre><button type="button" data-c="c
 </div></section>
 
 <section class="blk" id="work"><div class="wrap">
-  <span class="tag">05 · How I would work</span>
+  <span class="tag">06 · How I would work</span>
   <h2>First three pieces <em>for Surfn.</em></h2>
   <p class="lead">What I would make first, and how I work.</p>
   <div class="two">
@@ -190,8 +218,8 @@ Spec concept for @surfn_ai, not affiliated.</pre><button type="button" data-c="c
   const t=document.getElementById('mailtxt'); if(t) t.textContent=m;
   document.querySelectorAll('.mailme').forEach(a=>a.setAttribute('href','mailto:'+m+'?subject=Surfn%20spec%20concept')); })();
 // puntos del carrusel
-(function(){ const vw=document.getElementById('vw'), dots=[...document.querySelectorAll('#dots i')];
-  vw.addEventListener('scroll',()=>{ const i=Math.round(vw.scrollLeft/vw.clientWidth); dots.forEach((d,k)=>d.classList.toggle('on',k===i)); },{passive:true}); })();
+[['vw','dots'],['vw2','dots2']].forEach(([a,b])=>{ const vw=document.getElementById(a), dots=[...document.querySelectorAll('#'+b+' i')];
+  vw.addEventListener('scroll',()=>{ const i=Math.round(vw.scrollLeft/vw.clientWidth); dots.forEach((d,k)=>d.classList.toggle('on',k===i)); },{passive:true}); });
 // botones de copiar
 document.querySelectorAll('.card button[data-c]').forEach(b=>b.addEventListener('click',async()=>{
   const txt=document.getElementById(b.dataset.c).textContent;
