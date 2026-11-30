@@ -235,13 +235,6 @@ h1.in em,h2.in em{background-size:100% .055em}
 @media (max-width:1000px){.duo,.duo-pano,.duo-night,.duo-chat{grid-template-columns:1fr;gap:44px}.duo-night .phone{width:min(320px,80vw)}.notes li{opacity:1}.notes li.on{transform:none}.facts.wide{grid-template-columns:1fr;margin-top:48px}.duo-chat .cleft,.duo-night .cleft{max-width:520px}}
 @media (prefers-reduced-motion:reduce){.js .insight,.js .notes{opacity:1;transform:none}}
 .snd{position:absolute;top:16px;left:50%;transform:translateX(-50%);z-index:3;background:var(--ivory);color:var(--mid);border:0;border-radius:99px;padding:9px 18px;font:700 13px Inter,sans-serif;letter-spacing:.04em;cursor:pointer;box-shadow:0 8px 24px rgba(7,26,51,.35)}
-.gate{position:fixed;inset:0;z-index:100;background:#071A33;color:#F3ECDC;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px;transition:transform 1s cubic-bezier(.7,0,.2,1)}
-.gate.off{transform:translateY(-100%)}
-.gate small{font-size:12px;letter-spacing:.26em;text-transform:uppercase;opacity:.75;margin-bottom:26px}
-.gate h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(52px,9vw,128px);line-height:.98;margin-bottom:42px}
-.gate .enter{background:#F3ECDC;color:#071A33;border:0;border-radius:99px;padding:17px 36px;font:700 16px Inter,sans-serif;letter-spacing:.03em;cursor:pointer;transition:transform .3s cubic-bezier(.2,.8,.1,1)}
-.gate .enter:hover{transform:translateY(-3px)}
-.gate .quiet{margin-top:22px;background:none;border:0;color:#F3ECDC;opacity:.7;font:500 14px Inter,sans-serif;text-decoration:underline;cursor:pointer}
 </style>
 </head>
 <body>
@@ -525,7 +518,7 @@ document.querySelectorAll('.card button[data-c]').forEach(b=>b.addEventListener(
     when(sp,vis=>{ if(!vis||fired||RM) return; fired=true; go=true; const max=sp.scrollWidth-sp.clientWidth, t0=performance.now()+1600, d=9000;
       const step=now=>{ if(!go) return; const p=Math.max(0,Math.min(1,(now-t0)/d)); sp.scrollLeft=max*(p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2); if(p<1) requestAnimationFrame(step); }; requestAnimationFrame(step); },{once:false,mode:'view'}); });
   // videos: arrancan con sonido al entrar en escena; si el navegador lo bloquea arrancan mudos y se activa el sonido con el primer toque
-  let soundOK=false; const vids=$('video');
+  let soundOK=true; const vids=$('video');
   const hint=(v,show)=>{ const ph=v.closest('.phone'); if(!ph) return; let h=ph.querySelector('.snd');
     if(show&&!h){ h=document.createElement('button'); h.type='button'; h.className='snd'; h.textContent='Tap for sound'; h.addEventListener('click',()=>{ v.muted=false; v.play().catch(()=>{}); hint(v,false); }); ph.appendChild(h); }
     if(!show&&h) h.remove(); };
@@ -556,14 +549,7 @@ document.querySelectorAll('.card button[data-c]').forEach(b=>b.addEventListener(
   const h1=document.querySelector('.hero h1');
   const go=()=>{ if(h1){ h1.classList.add('in'); flap(h1); } boot(); };
   const start=()=>(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(()=>setTimeout(go,RM?0:250));
-  if(RM||!vids.length){ start(); } else {
-    const g=document.createElement('div'); g.className='gate'; g.setAttribute('role','dialog'); g.setAttribute('aria-label','Sound on');
-    g.innerHTML='<small>Spec concept for Surfn</small><h2>Best with sound.</h2><button type="button" class="enter">Enter with sound</button><button type="button" class="quiet">Enter without sound</button>';
-    document.body.appendChild(g); document.documentElement.style.overflow='hidden';
-    const enter=snd=>{ soundOK=snd; g.classList.add('off'); document.documentElement.style.overflow=''; setTimeout(()=>g.remove(),1100); start(); };
-    g.querySelector('.enter').addEventListener('click',()=>enter(true));
-    g.querySelector('.quiet').addEventListener('click',()=>enter(false));
-    g.querySelector('.enter').focus(); }
+  start();
   setInterval(()=>{ if(!document.hidden) scan(); },1200);
 }catch(e){ document.documentElement.classList.remove('js'); console.error(e); } })();
 </script>
